@@ -1,0 +1,33 @@
+# Fichiers autonomes générés par build.py et archives locales
+N55*.html
+/N55-apercu*.png
+/N55-*.zip
+/docs/*.png
+!/docs/apercu.png
+build/
+dist/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Relevés personnels et configuration locale
+*.csv
+!/N55-SIMULATION-MHD.csv
+.env
+.env.*
+.DS_Store
+.idea/
+*.iml
+.venv/
+
+# Android
+.gradle/
+.kotlin/
+local.properties
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+*.class
+*.log

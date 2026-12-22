@@ -4,7 +4,9 @@ Cette application affiche le tableau de bord embarqué sur le téléphone. Elle 
 
 ## Construire le projet
 
-Le dossier contient les sources. La compilation d’un APK et l’essai sur matériel restent à faire. Prévoir Android Studio avec la plateforme Android 16 (API 36), les outils de compilation 35.0.0 et un JDK 17 ou 21. Android 12 est le minimum pour le téléphone.
+Pour récupérer l’APK de test depuis GitHub Actions, suis le [guide d’installation](../README.md). L’essai sur voiture reste à faire. Android 12 est le minimum pour le téléphone.
+
+Pour compiler à partir du dépôt, commence par lancer `python3 build.py` à la racine du projet pour générer la page embarquée. Prévois Android Studio avec la plateforme Android 16 (API 36), les outils de compilation 35.0.0 et un JDK 17 ou 21.
 
 Sur Mac ou Linux, depuis ce dossier, exécuter `sh build.sh`. Le script reconnaît les emplacements habituels du SDK et du JDK d’Android Studio sur Mac. Pour un autre emplacement, définir `ANDROID_HOME` et `JAVA_HOME`. Si Gradle 8.13 manque, il télécharge la distribution officielle dans un répertoire temporaire, vérifie son empreinte SHA-256 puis l’utilise pour cette compilation. La résolution initiale du plugin Android 8.13.2 et de ses dépendances a besoin d’Internet sur l’ordinateur. L’application installée ne demande aucun accès au réseau.
 

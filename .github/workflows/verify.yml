@@ -56,6 +56,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
+          cache-dependency-path: 'android/**/*.gradle'
       - name: Générer la page embarquée et tester le lecteur Bluetooth
         run: |
           python3 build.py
@@ -66,6 +68,12 @@ jobs:
             sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
           fi
           sh Compiler-Android.command
+      - name: Vérifier la signature et la page embarquée
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+          unzip -p "$apk" assets/N55.html | cmp - N55.html
+          sha256sum "$apk"
       - uses: actions/upload-artifact@v6
         with:
           name: N55-Android-debug

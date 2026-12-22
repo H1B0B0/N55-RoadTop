@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'fr.n55.dashboard'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'fr.n55.dashboard'
+        minSdk 31
+        targetSdk 36
+        versionCode 3
+        versionName '0.3.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('checkDashboard') {
+    def page = file('src/main/assets/N55.html')
+    inputs.file(page)
+    doLast {
+        def html = page.getText('UTF-8')
+        def bridge = ['receiveOBD','N55Android','openBimmerLink','openMHD','handoffError','readCodes','codesError']
+        if (!bridge.every { html.contains(it) }) {
+            throw new GradleException('La page N55.html ne contient pas le pont Bluetooth attendu.')
+        }
+    }
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'checkDashboard' }

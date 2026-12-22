@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="stage" viewBox="0 0 1188 412" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+  <radialGradient id="stageSky" cx=".5" cy=".61" r=".55" gradientTransform="translate(0 -.04) scale(1 1.06)">
+   <stop stop-color="#64798e"/><stop offset=".31" stop-color="#293b4d"/><stop offset=".57" stop-color="#101823"/><stop offset=".87" stop-color="#06080c"/><stop offset="1" stop-color="#040507"/>
+  </radialGradient>
+  <radialGradient id="groundLight" cx=".5" cy="0" r=".54" gradientTransform="scale(1 1.85)">
+   <stop stop-color="#627281"/><stop offset=".22" stop-color="#35404d"/><stop offset=".43" stop-color="#141d26"/><stop offset=".79" stop-color="#070b10"/><stop offset="1" stop-color="#040507"/>
+  </radialGradient>
+  <linearGradient id="stageHorizon">
+   <stop stop-color="#567ca6" stop-opacity="0"/><stop offset=".28" stop-color="#769ec5" stop-opacity=".3"/><stop offset=".42" stop-color="#e4f5ff"/><stop offset=".63" stop-color="#e4f5ff"/><stop offset=".8" stop-color="#769ec5" stop-opacity=".16"/><stop offset="1" stop-color="#567ca6" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="stageBlue" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#329aff" stop-opacity="0"/><stop offset=".77" stop-color="#329aff" stop-opacity=".14"/><stop offset="1" stop-color="#329aff" stop-opacity=".24"/>
+  </linearGradient>
+  <linearGradient id="stageRed" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#df1330" stop-opacity="0"/><stop offset=".71" stop-color="#e21c29" stop-opacity=".16"/><stop offset="1" stop-color="#fe2837" stop-opacity=".27"/>
+  </linearGradient>
+  <radialGradient id="stageShadow"><stop stop-color="#000"/><stop offset=".55" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <radialGradient id="coldRay"><stop stop-color="#96c7ff" stop-opacity=".86"/><stop offset="1" stop-color="#3084e8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="redRay"><stop stop-color="#fe5162"/><stop offset="1" stop-color="#ee1426" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1188" height="412" fill="url(#stageSky)"/>
+ <path d="M445 0H552L416 211H309Z" fill="url(#stageBlue)" opacity=".8"/>
+ <path d="M557 0H664L528 211H421Z" fill="url(#stageBlue)" opacity=".42"/>
+ <path d="M862 0H920L784 211H726Z" fill="url(#stageRed)" opacity=".8"/>
+ <path d="M925 0H938L802 211H789Z" fill="url(#stageRed)" opacity=".7"/>
+ <path d="M0 211H1188V412H0Z" fill="url(#groundLight)"/>
+ <path d="M198 211H990" stroke="url(#stageHorizon)" stroke-width="1.6"/>
+ <ellipse cx="432" cy="210" rx="217" ry="17" fill="url(#coldRay)" opacity=".52"/>
+ <ellipse cx="757" cy="210" rx="200" ry="17" fill="url(#redRay)" opacity=".48"/>
+ <ellipse cx="790" cy="211" rx="134" ry="2" fill="url(#redRay)"/>
+ <ellipse cx="599" cy="261" rx="310" ry="65" fill="url(#stageShadow)"/>
+ <ellipse cx="568" cy="283" rx="233" ry="34" fill="url(#stageShadow)"/>
+ <ellipse cx="694" cy="252" rx="197" ry="26" fill="url(#stageShadow)"/>
+ <ellipse cx="547" cy="285" rx="95" ry="12" fill="url(#stageShadow)"/>
+ <ellipse cx="421" cy="274" rx="87" ry="10" fill="url(#stageShadow)"/>
+ <ellipse cx="809" cy="251" rx="76" ry="11" fill="url(#stageShadow)"/>
+</svg>

@@ -1,0 +1,73 @@
+name: Vérifier et construire
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Interface et télémétrie
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Générer la page autonome
+        run: python3 build.py
+      - name: Tester les instruments et les lecteurs
+        run: |
+          node --test test/*.test.js
+          python3 -B -m unittest discover -s test -p 'test_*.py'
+      - name: Vérifier les écrans dans Chrome
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+          node --test test/chrome.cjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: N55-Apercus
+          path: build/previews/*.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v6
+        with:
+          name: N55-Web
+          path: |
+            N55.html
+            N55-SIMULATION-MHD.csv
+          if-no-files-found: error
+
+  android:
+    name: Android 36
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Générer la page embarquée et tester le lecteur Bluetooth
+        run: |
+          python3 build.py
+          sh android/test.sh
+      - name: Vérifier la plateforme Android et compiler l’APK de test
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
+            sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          fi
+          sh Compiler-Android.command
+      - uses: actions/upload-artifact@v6
+        with:
+          name: N55-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

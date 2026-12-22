@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050609">
+<title>N55 · M135i F20</title>
+<link rel="icon" href="data:,">
+<style>/*FONTS*/
+/*STYLE*/</style></head>
+<body>
+<div id="dash">
+ <nav aria-label="Vues">
+  <button data-tab="dials" aria-pressed="true" aria-label="Accueil">
+   <svg viewBox="0 0 36 36"><path d="M4 23v-5l3-4 3-6h16l3 6 3 4v5l-1 4H5ZM7 14h22M3 13l4 1m22 0 4-1M8 20l5 1m10 0 5-1m-13 3h6M6 27v2h4v-2m16 0v2h4v-2"/></svg><span>Accueil</span>
+  </button>
+  <button data-tab="boost" aria-label="Jauges">
+   <svg viewBox="0 0 36 36"><path d="M5 26a14 14 0 1 1 26 0l-3 3H8ZM8 21h2m1-8 2 2m5-5v3m8 8h2m-8 1 6-10-10 8a2.8 2.8 0 1 0 4 2Z"/></svg><span>Jauges</span>
+  </button>
+  <button data-tab="perf" aria-label="Performance">
+   <svg viewBox="0 0 36 36"><circle cx="18" cy="21" r="11.5"/><path d="M14 4h8m-4 0v5m8 3 3-3m-2-2 4 4M18 14v7l5 2"/></svg><span>Perf.</span>
+  </button>
+  <button data-tab="graphs" aria-label="Courbes">
+   <svg viewBox="0 0 36 36"><path d="M4 6v23h28M7 22l7-9 6 6 10-12M24 7h6v6"/></svg><span>Courbes</span>
+  </button>
+  <button data-tab="session" aria-label="Session">
+   <svg viewBox="0 0 36 36"><path d="M8 4h15l6 6v22H8ZM23 4v7h6M13 16h11m-11 5h11m-11 5h7"/></svg><span>Session</span>
+  </button>
+ </nav>
+ <header>
+  <div class="brand" role="img" aria-label="M135i">
+   <svg viewBox="0 0 148 28" aria-hidden="true">
+    <path d="M0 26 13 2h10L10 26Z" fill="#68c7ff"/><path d="M11 26 24 2h10L21 26Z" fill="#1856bd"/><path d="M22 26 35 2h10L32 26Z" fill="#f43144"/>
+    <path fill="#fff" d="M33 26 46 2h12v13L71 2h13v24h-8V10L60 26h-9V10l-9 16Z"/>
+    <text x="92" y="25.5" font-size="31" letter-spacing="-1.7" font-weight="700" fill="#fff" transform="skewX(-11)">135i</text>
+   </svg>
+  </div>
+  <h1 id="pageTitle">Affichages Sport</h1>
+  <div class="actions">
+   <button id="source" aria-label="Choisir la source"><i></i><span>Démo</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+   <button id="transport" aria-controls="tray" aria-expanded="false" aria-label="Lecture et fichiers" title="Lecture et fichiers">
+    <svg viewBox="0 0 28 28"><path d="M7 4v13l11-6.5ZM3 23h22m-10-3v6"/></svg><svg viewBox="0 0 28 28"><path d="M2 14h6l4-9 5 18 4-9h5"/></svg>
+   </button>
+   <button id="plug" aria-label="Connecter" title="Connecter"><svg viewBox="0 0 24 24"><path d="m6 7 11 10-5 5V2l5 5L6 17"/></svg></button>
+   <button id="expand" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+   <time id="clock"></time>
+  </div>
+ </header>
+ <main>
+  <section id="dials" aria-label="Affichages Sport">
+   <!--SCENE-->
+   <button class="dial" id="left"></button>
+   <button class="dial" id="right"></button>
+   <div id="center">
+    <div class="studio"><img id="car" class="profile" src="<!--CAR-->" alt="M135i F20 de 2013, gris anthracite"></div>
+   </div>
+   <button id="miniA" class="mini"></button>
+   <button id="miniB" class="mini"></button>
+   <div class="shortcuts">
+    <button id="flap" aria-label="Clapets, commandes externes"><svg viewBox="0 0 40 28"><path d="M2 9h6l6-5h11v20H14l-6-5H2M25 7h7v5h-7m0 4h7v5h-7M15 8v12m5-12v12m16-13 2-1m-2 8h3m-3 7 2 1"/></svg><span>Clapets</span></button>
+    <button id="codes"><svg viewBox="0 0 38 30"><path d="M2 11v11m0-5h5m5-13h12m-6 0v4m-6 0h14v4h3v4l4-4h3v13h-3l-4-4v5H14l-4-4H7V12h5Z"/></svg><span>Diagnostic</span></button>
+   </div>
+  </section>
+ <section id="boost" hidden><div id="boostGrid"></div><button id="boostPrefs" class="flat">Réglages</button></section>
+ <section id="perf" hidden>
+   <article><div class="eyebrow">Chauffe</div>
+    <button id="warmOil" class="warm"></button><button id="warmCoolant" class="warm"></button><button id="warmGearbox" class="warm"></button>
+    <p>Appuie sur une mesure pour régler son repère.</p>
+   </article>
+   <article><div class="eyebrow">Régime moteur</div>
+    <button id="rev"><div id="revLeds"></div><strong id="revs">—</strong> tr/min<span id="revMark"></span></button>
+    <p id="revHint"></p>
+   </article>
+   <article><button id="sprintMode" class="eyebrow">Chronos · km/h ⌄</button>
+    <button id="sprint1" class="chrono"></button><button id="sprint2" class="chrono"></button>
+    <p id="timingNote"></p>
+   </article>
+ </section>
+ <section id="graphs" hidden>
+  <div class="lane"><button class="metric" id="lineA"></button><canvas aria-label="Évolution du premier capteur" id="plotA"></canvas></div>
+  <div class="lane"><button class="metric" id="lineB"></button><canvas aria-label="Évolution du second capteur" id="plotB"></canvas></div>
+ </section>
+ <section id="session" hidden>
+  <aside><div class="eyebrow" id="modeTitle"></div><h2 id="sessionName"></h2>
+  <p id="details"></p><div id="warnings"></div>
+  <button class="flat" id="save">Exporter le CSV</button>
+  </aside>
+  <table><thead><tr><th>Mesure</th><th>Valeur</th><th>Min.</th><th>Max.</th></tr></thead><tbody id="stats"></tbody></table>
+ </section>
+</main>
+<footer id="tray" hidden aria-label="Lecture et connexion">
+ <div id="player">
+ <button id="play" aria-label="Pause"></button><output id="time">00:00</output>
+ <input id="seek" type="range" min="0" max="120" step="0.01" value="0" aria-label="Position dans le relevé">
+ <output id="duration"></output><button id="rate">×1</button></div>
+ <div id="monitor" hidden><span id="state" role="status"></span><button class="flat" id="disconnect">Déconnecter</button></div>
+ <button id="open" class="file"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11H3Z M12 11v5m-2-2 2 2 2-2"/></svg>Fichier CSV</button>
+ <button id="fold" aria-label="Masquer les commandes"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </footer>
+ <div id="heatAlert" hidden role="status"></div>
+</div>
+<dialog id="modal"><div class="modalHeader"><h2 id="heading"></h2><button id="close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><div id="choices"></div></dialog>
+<input hidden type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+<input hidden id="upload" type="file" accept=".csv,.txt,text/csv,text/plain">
+<div id="toast" role="status" hidden></div>
+<script>/*IMPORT*/</script>
+<script>/*BLE*/</script>
+<script>/*PERFORMANCE*/</script>
+<script>/*APP*/</script>
+</body></html>
